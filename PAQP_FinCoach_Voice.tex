@@ -1,0 +1,775 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+
+% Configuration de la page
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=3cm,
+    bottom=3cm,
+    headheight=15pt
+}
+
+% Configuration des hyperliens
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={PAQP - FinCoach Voice},
+    pdfauthor={Équipe FinCoach Voice},
+    pdfsubject={Plan d'Assurance Qualité Projet},
+    pdfkeywords={Qualité, Assurance, Projet, FinCoach Voice}
+}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\fancyfoot[C]{PAQP - FinCoach Voice}
+
+% Informations du document
+\title{
+    \vspace{2cm}
+    \Huge\textbf{Plan d'Assurance Qualité Projet (PAQP)}\\
+    \vspace{1cm}
+    \Large\textbf{FinCoach Voice}\\
+    \vspace{0.5cm}
+    \large Assistant Financier Vocal
+}
+
+\begin{document}
+
+% Page de garde
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\Huge\textbf{Plan d'Assurance Qualité Projet (PAQP)}}\\
+\vspace{1cm}
+{\Large\textbf{FinCoach Voice}}\\
+\vspace{0.5cm}
+{\large Assistant Financier Vocal}\\
+\vspace{2cm}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{4cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Version} & \textbf{État} & \textbf{Date} \\
+\hline
+1.0 & Première version & \today \\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{1cm}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{4cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Rédigé par} & \textbf{Diffusion} & \textbf{Validation} \\
+\hline
+Responsable Qualité (RQ) & Équipe Technique, MOE, MOA & À valider \\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{2cm}
+
+\section*{Historique du document}
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{2.5cm}|p{5cm}|p{3cm}|p{2cm}|}
+\hline
+\textbf{Date} & \textbf{Nature de la modification} & \textbf{Réalisé par} & \textbf{Version} \\
+\hline
+\today & Début de la rédaction & RQ & 0.1.0 \\
+\hline
+ &  &  &  \\
+\hline
+ &  &  &  \\
+\hline
+\end{tabular}
+\end{table}
+
+\vspace{1cm}
+
+\section*{Remarques}
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{2.5cm}|p{8cm}|p{3cm}|}
+\hline
+\textbf{Date} & \textbf{Remarque} & \textbf{Personne} \\
+\hline
+ &  &  \\
+\hline
+ &  &  \\
+\hline
+\end{tabular}
+\end{table}
+
+\vfill
+
+{\large PAQP - FinCoach Voice}\\
+{\large \today}
+
+\end{titlepage}
+
+\newpage
+\thispagestyle{empty}
+\mbox{}
+\newpage
+
+% Table des matières
+\tableofcontents
+\newpage
+
+% A) Objet de ce document
+\chapter{Objet de ce document}
+
+\section{Introduction}
+
+Le Plan d'Assurance Qualité Projet (PAQP) est un document décrivant comment mettre en œuvre les moyens permettant d'obtenir la qualité nécessaire à la bonne réalisation du projet FinCoach Voice. Il précise également les dispositions relatives à la conception et à la maîtrise de la qualité pour l'ensemble du cycle de vie de l'application.
+
+Ce document définit les méthodes, les outils, les processus et les responsabilités nécessaires pour assurer la qualité du développement, de la documentation et de la livraison du projet.
+
+\section{Cadre du PAQP}
+
+Le but de ce document est de définir la politique qualité de l'équipe de développement au niveau projet. Le présent document décrit donc les méthodes à employer dans les différents cas de figure pouvant se présenter lors du développement de FinCoach Voice.
+
+Ce PAQP s'applique à toutes les phases du projet :
+\begin{itemize}
+    \item Spécification et conception
+    \item Développement et implémentation
+    \item Tests et validation
+    \item Documentation
+    \item Déploiement et maintenance
+\end{itemize}
+
+\section{Terminologie et abréviations}
+
+\begin{itemize}
+    \item \textbf{CdP} → Chef de Projet
+    \item \textbf{MOA} → Maîtrise d'ouvrage
+    \item \textbf{MOE} → Maîtrise d'œuvre
+    \item \textbf{PAQP} → Plan d'Assurance Qualité Projet
+    \item \textbf{PAQL} → Plan d'Assurance Qualité Logiciel
+    \item \textbf{RQ} → Responsable Qualité
+    \item \textbf{API} → Application Programming Interface
+    \item \textbf{UI/UX} → User Interface / User Experience
+    \item \textbf{TTS} → Text-to-Speech
+    \item \textbf{STT} → Speech-to-Text
+\end{itemize}
+
+% B) Organisation des ressources humaines
+\chapter{Organisation des ressources humaines}
+
+\section{Rôle des différents intervenants}
+
+\subsection{Chef de projet}
+
+\textbf{Rôle :}
+\begin{itemize}
+    \item Mise en place de l'équipe de projet et distribution des rôles
+    \item Constitution du planning prévisionnel pour les tâches à effectuer
+    \item Coordination de l'équipe du projet
+    \item Vérification du bon déroulement du projet
+    \item Validation et présentation des résultats aux clients
+    \item Gestion des risques et des contraintes du projet
+\end{itemize}
+
+\textbf{Responsabilités :}
+\begin{itemize}
+    \item Assurer le suivi du planning et des livrables
+    \item Valider les décisions techniques importantes
+    \item Communiquer avec les parties prenantes
+    \item Gérer les ressources et le budget du projet
+\end{itemize}
+
+\subsection{Responsable communication/documentation}
+
+\textbf{Rôle :}
+\begin{itemize}
+    \item Rassembler les informations collectées par chacun
+    \item Veiller à ce que les livrables intermédiaires soient faits et dans les temps
+    \item Dialogues avec le client (les enseignants)
+    \item Diffusion des documents dans le groupe de projet
+    \item Dialogue au sein du groupe
+    \item Rédaction et mise à jour de la documentation technique
+\end{itemize}
+
+\textbf{Responsabilités :}
+\begin{itemize}
+    \item Maintenir la documentation à jour
+    \item Assurer la cohérence des documents
+    \item Organiser les réunions de suivi
+    \item Gérer la communication interne et externe
+\end{itemize}
+
+\subsection{Responsable qualité}
+
+\textbf{Rôle :}
+\begin{itemize}
+    \item Veiller à la bonne mise en place d'une démarche qualité
+    \item Veiller à la qualité de tous les livrables intermédiaires
+    \item Veiller à la qualité du livrable final pour le client
+    \item Effectuer les revues de code et de documentation
+    \item Valider les tests et les validations
+\end{itemize}
+
+\textbf{Responsabilités :}
+\begin{itemize}
+    \item Contrôler l'application des standards de qualité
+    \item Valider les livrables avant diffusion
+    \item Identifier et signaler les non-conformités
+    \item Proposer des améliorations continues
+\end{itemize}
+
+\subsection{Responsable technique}
+
+\textbf{Rôle :}
+\begin{itemize}
+    \item Rechercher les outils les plus adaptés à chaque problème
+    \item Vérification de la bonne utilisation des outils
+    \item Vérification des choix techniques (faisabilité)
+    \item Architecture technique de l'application
+    \item Supervision du développement technique
+\end{itemize}
+
+\textbf{Responsabilités :}
+\begin{itemize}
+    \item Valider les choix technologiques
+    \item Assurer la cohérence technique du projet
+    \item Résoudre les problèmes techniques complexes
+    \item Former l'équipe sur les technologies utilisées
+\end{itemize}
+
+\subsection{Développeurs}
+
+\textbf{Rôle :}
+\begin{itemize}
+    \item Développement des fonctionnalités selon les spécifications
+    \item Écriture de code propre et maintenable
+    \item Tests unitaires et d'intégration
+    \item Documentation du code
+\end{itemize}
+
+\textbf{Responsabilités :}
+\begin{itemize}
+    \item Respecter les standards de codage définis
+    \item Participer aux revues de code
+    \item Corriger les bugs identifiés
+    \item Maintenir la qualité du code
+\end{itemize}
+
+% C) Qualité au niveau processus de développement
+\chapter{Qualité au niveau processus de développement}
+
+\section{Modèle de développement}
+
+Le modèle retenu dans le cadre du processus de développement est le \textbf{cycle en V} adapté au développement agile, combiné avec des pratiques de développement moderne.
+
+\subsection{Phases du cycle de développement}
+
+\begin{enumerate}
+    \item \textbf{Spécification} : Définition des besoins et des fonctionnalités
+    \item \textbf{Conception} : Architecture et design de l'application
+    \item \textbf{Développement} : Implémentation des fonctionnalités
+    \item \textbf{Tests} : Validation et vérification
+    \item \textbf{Déploiement} : Mise en production
+    \item \textbf{Maintenance} : Support et améliorations continues
+\end{enumerate}
+
+\section{Spécification}
+
+\subsection{Objectifs}
+
+\begin{itemize}
+    \item Décrire les fonctions du logiciel
+    \item Décrire les interfaces avec son environnement
+    \item Décrire les performances attendues
+    \item Définir les contraintes techniques et fonctionnelles
+\end{itemize}
+
+\subsection{Livrables}
+
+\begin{itemize}
+    \item \textbf{Dossier de spécification logiciel (DSL)} : Description détaillée des fonctionnalités
+    \item \textbf{Spécifications des interfaces (API)} : Documentation des endpoints API
+    \item \textbf{Manuel d'utilisation provisoire (MUL)} : Guide utilisateur initial
+    \item \textbf{Cas d'utilisation} : Scénarios d'utilisation de l'application
+\end{itemize}
+
+\section{Conception préliminaire}
+
+\subsection{Objectifs}
+
+Décrire la structure informatique (éléments et traitements) du logiciel en découpant les fonctions en éléments logiciels afin d'obtenir l'architecture logicielle.
+
+\subsection{Livrables}
+
+\begin{itemize}
+    \item \textbf{Dossier de conception préliminaire (DCP)} : Architecture générale
+    \item \textbf{Plan d'intégration du logiciel (PIL)} : Stratégie d'intégration
+    \item \textbf{Dossier de tests de validation (DTVL)} : Plan de tests
+    \item \textbf{Diagrammes d'architecture} : Schémas de l'architecture technique
+\end{itemize}
+
+\section{Développement}
+
+\subsection{Standards de codage}
+
+\begin{itemize}
+    \item Utilisation de TypeScript pour le typage fort
+    \item Respect des conventions de nommage (camelCase pour variables, PascalCase pour composants)
+    \item Commentaires explicites pour les fonctions complexes
+    \item Structure modulaire et réutilisable
+    \item Gestion d'erreurs appropriée
+\end{itemize}
+
+\subsection{Revues de code}
+
+\begin{itemize}
+    \item Revues systématiques avant intégration
+    \item Vérification de la conformité aux standards
+    \item Validation de la logique métier
+    \item Vérification de la performance
+\end{itemize}
+
+\section{Tests}
+
+\subsection{Types de tests}
+
+\begin{itemize}
+    \item \textbf{Tests unitaires} : Tests des fonctions individuelles
+    \item \textbf{Tests d'intégration} : Tests des interactions entre composants
+    \item \textbf{Tests fonctionnels} : Tests des fonctionnalités utilisateur
+    \item \textbf{Tests de compatibilité} : Tests sur différents navigateurs
+    \item \textbf{Tests de performance} : Tests de charge et de rapidité
+\end{itemize}
+
+\subsection{Procédure de test}
+
+\begin{enumerate}
+    \item Rédaction du plan de test
+    \item Exécution des tests
+    \item Documentation des résultats
+    \item Correction des anomalies
+    \item Re-test après correction
+\end{enumerate}
+
+% D) Documentation
+\chapter{Documentation}
+
+\section{Règles de gestion et de structuration des documents}
+
+\subsection{Identification des documents}
+
+L'identification d'un document est indispensable pour la gestion de la documentation d'un projet. Le nom du fichier lorsque le document sous forme électronique est de la forme suivante :
+
+\texttt{Rédacteur\_Nature du document\_version}
+
+\textbf{Exemple :}
+\begin{itemize}
+    \item \texttt{RQ\_PAQP\_v1.0.tex}
+    \item \texttt{Dev\_Specification\_v2.1.md}
+    \item \texttt{Tech\_Architecture\_v1.0.pdf}
+\end{itemize}
+
+\subsection{Présentation des documents}
+
+Tous les documents (sauf les ébauches) devront suivre la structure suivante :
+
+\begin{itemize}
+    \item \textbf{Police de caractère} : Times New Roman ou Computer Modern, taille : 11pt ou 12pt
+    \item \textbf{Page de garde} avec les éléments suivants :
+    \begin{itemize}
+        \item Le titre du document
+        \item La date de dernière mise à jour
+        \item Le numéro de version
+        \item L'état du document
+        \item Le nom de l'auteur (ou des auteurs)
+    \end{itemize}
+    \item \textbf{Page de sommaire} contenant la table des matières du document
+    \item \textbf{Table des mises à jour} retraçant toutes les mises à jour importantes du document
+    \item \textbf{En-tête et pied de page} sur chaque page :
+    \begin{itemize}
+        \item Titre du projet
+        \item Titre du document
+        \item Numéro de page / nombre de pages total
+    \end{itemize}
+\end{itemize}
+
+\subsection{État d'un document}
+
+Pendant son cycle de vie (document de type livrable uniquement), le document peut se trouver dans les états suivants :
+
+\begin{itemize}
+    \item \textbf{Travail} : Le document est en cours d'élaboration
+    \item \textbf{Terminé} : Le document est terminé par l'auteur et prêt à être diffusé
+    \item \textbf{Vérifié} : Le document est approuvé par le responsable qualité
+    \item \textbf{ValidéCP} : Le document est approuvé par le chef de projet
+    \item \textbf{ValidéCL} : Le document est validé par le client
+\end{itemize}
+
+\subsection{Gestion des versions}
+
+Les livrables intermédiaires doivent tous disposer d'un numéro de version, il est de la forme suivante : \textbf{V X.x}
+
+\begin{itemize}
+    \item Le \textbf{X} sera incrémenté pour les modifications majeures
+    \item Le \textbf{x} le sera pour les modifications mineures
+\end{itemize}
+
+\textbf{Exemples :}
+\begin{itemize}
+    \item V 1.0 : Version initiale
+    \item V 1.1 : Correction mineure
+    \item V 2.0 : Ajout de fonctionnalités majeures
+\end{itemize}
+
+\section{Liste des documents de gestion de projet}
+
+Les documents de gestion de projet sont les suivants :
+
+\begin{itemize}
+    \item \textbf{Dossier d'initialisation} : Présentation du projet, objectifs, contraintes
+    \item \textbf{Indicateurs de suivi hebdomadaire} : Suivi de l'avancement
+    \item \textbf{Dossier bilan} : Bilan final du projet
+    \item \textbf{Planning prévisionnel} : Planning des tâches et jalons
+    \item \textbf{Comptes-rendus de réunion} : Documentation des décisions prises
+\end{itemize}
+
+\section{Liste des documents techniques et de réalisation}
+
+Les documents techniques et de réalisation pour le système sont les suivants :
+
+\begin{itemize}
+    \item \textbf{Dossier de spécification détaillée} : Spécifications fonctionnelles et techniques
+    \item \textbf{Dossier de conception détaillée} : Architecture technique détaillée
+    \item \textbf{Documentation API} : Documentation des endpoints
+    \item \textbf{Guide d'installation} : Procédure d'installation et de déploiement
+    \item \textbf{Manuel d'utilisation} : Guide utilisateur complet
+    \item \textbf{Documentation du code} : Commentaires et documentation inline
+    \item \textbf{Rapport de tests} : Résultats des tests effectués
+\end{itemize}
+
+% E) Gestion des modifications
+\chapter{Gestion des modifications}
+
+\section{Origine des modifications}
+
+Les modifications peuvent avoir plusieurs causes :
+
+\begin{itemize}
+    \item Une erreur a été détectée et doit être corrigée
+    \item Une mise à jour et/ou un complément est nécessaire
+    \item Une évolution des besoins utilisateur
+    \item Une amélioration de performance ou de sécurité
+    \item Une adaptation à de nouvelles contraintes techniques
+\end{itemize}
+
+\section{Procédure de mise en œuvre des modifications}
+
+\subsection{Demande de modification}
+
+Toute demande de modification doit être :
+\begin{enumerate}
+    \item Documentée avec une description claire
+    \item Justifiée (raison de la modification)
+    \item Évaluée en termes d'impact (technique, planning, budget)
+    \item Validée par le chef de projet
+\end{enumerate}
+
+\subsection{Traitement des modifications}
+
+\begin{itemize}
+    \item \textbf{Corrections (bugs)} : Version mineure (X.x+1)
+    \item \textbf{Ajouts de fonctionnalités} : Version majeure (X+1.0)
+    \item \textbf{Modifications majeures} : Nouvelle version majeure
+\end{itemize}
+
+\subsection{Documentation des modifications}
+
+Toutes les modifications doivent être :
+\begin{itemize}
+    \item Documentées dans le changelog
+    \item Répertoriées dans l'historique des versions
+    \item Testées avant validation
+    \item Validées par le responsable qualité
+\end{itemize}
+
+% F) Méthodes, Outils et Règles
+\chapter{Méthodes, Outils et Règles}
+
+\section{Méthodes et méthodologies retenues}
+
+\subsection{Méthodologie de développement}
+
+\begin{itemize}
+    \item \textbf{Approche agile} : Développement itératif et incrémental
+    \item \textbf{Cycle en V adapté} : Pour la structuration du projet
+    \item \textbf{Prototypage} : Pour la validation des interfaces utilisateur
+    \item \textbf{Test-Driven Development (TDD)} : Quand applicable
+\end{itemize}
+
+\subsection{Modélisation}
+
+\begin{itemize}
+    \item \textbf{Diagrammes UML} : Pour la modélisation objet
+    \item \textbf{Schémas d'architecture} : Pour la visualisation de l'architecture
+    \item \textbf{Wireframes} : Pour la conception des interfaces
+    \item \textbf{Diagrammes de flux} : Pour la modélisation des processus
+\end{itemize}
+
+\section{Outils}
+
+\subsection{Outils logiciels}
+
+\begin{itemize}
+    \item \textbf{Éditeur de code} : Visual Studio Code
+    \item \textbf{Versionning} : Git avec GitHub/GitLab
+    \item \textbf{Gestion de projet} : GitHub Projects, Trello, ou Jira
+    \item \textbf{Documentation} : LaTeX, Markdown
+    \item \textbf{Communication} : Slack, Discord, ou Teams
+    \item \textbf{Design} : Figma, Adobe XD (pour les maquettes)
+    \item \textbf{Base de données} : LocalStorage (développement), PostgreSQL (production)
+\end{itemize}
+
+\subsection{Outils de développement}
+
+\begin{itemize}
+    \item \textbf{Node.js} : Environnement d'exécution
+    \item \textbf{Next.js} : Framework React
+    \item \textbf{TypeScript} : Langage de programmation
+    \item \textbf{ESLint} : Linter pour la qualité du code
+    \item \textbf{Prettier} : Formateur de code
+    \item \textbf{Jest / React Testing Library} : Tests unitaires
+\end{itemize}
+
+\section{Règles et normes devant être appliquées}
+
+\subsection{Règles de programmation}
+
+\begin{itemize}
+    \item Respect des conventions TypeScript/JavaScript
+    \item Utilisation de TypeScript pour le typage
+    \item Code modulaire et réutilisable
+    \item Gestion d'erreurs appropriée
+    \item Commentaires pour les parties complexes
+    \item Nommage explicite des variables et fonctions
+\end{itemize}
+
+\subsection{Normes de qualité}
+
+\begin{itemize}
+    \item Couverture de tests minimale de 70\%
+    \item Pas de code dupliqué (DRY principle)
+    \item Respect du principe SOLID
+    \item Documentation inline pour les fonctions publiques
+    \item Performance optimisée (lazy loading, code splitting)
+\end{itemize}
+
+\subsection{Normes de sécurité}
+
+\begin{itemize}
+    \item Validation des entrées utilisateur
+    \item Protection contre les injections
+    \item Gestion sécurisée des données sensibles
+    \item Utilisation de HTTPS en production
+    \item Authentification et autorisation appropriées
+\end{itemize}
+
+% G) Reproduction, Protection et livraison
+\chapter{Reproduction, Protection et livraison}
+
+\section{Précautions à prendre}
+
+\subsection{Protection du code source}
+
+\begin{itemize}
+    \item Utilisation d'un système de contrôle de version (Git)
+    \item Sauvegarde régulière du code source
+    \item Protection des accès au repository
+    \item Gestion des secrets et clés API dans des variables d'environnement
+    \item Ne jamais commiter de données sensibles
+\end{itemize}
+
+\subsection{Protection des données}
+
+\begin{itemize}
+    \item Chiffrement des données sensibles
+    \item Respect du RGPD pour les données personnelles
+    \item Sauvegarde régulière des données
+    \item Gestion des permissions d'accès
+\end{itemize}
+
+\section{Modalité de livraison}
+
+\subsection{Livrables du projet}
+
+Les livrables du projet incluent :
+
+\begin{itemize}
+    \item \textbf{Code source} : Repository Git complet
+    \item \textbf{Documentation technique} : Tous les documents de spécification et conception
+    \item \textbf{Documentation utilisateur} : Manuel d'utilisation
+    \item \textbf{Application déployée} : Version fonctionnelle en production
+    \item \textbf{Rapport de projet} : Rapport PAQ complet
+\end{itemize}
+
+\subsection{Format de livraison}
+
+\begin{itemize}
+    \item Code source : Repository Git avec tags de version
+    \item Documentation : PDF et/ou formats source (LaTeX, Markdown)
+    \item Application : Déploiement sur plateforme cloud (Vercel, Netlify)
+    \item Base de données : Scripts de migration et de seed
+\end{itemize}
+
+\subsection{Procédure de livraison}
+
+\begin{enumerate}
+    \item Vérification finale par le responsable qualité
+    \item Validation par le chef de projet
+    \item Tests de réception
+    \item Livraison au client
+    \item Formation si nécessaire
+    \item Support post-livraison
+\end{enumerate}
+
+% H) Suivi de l'application du plan qualité
+\chapter{Suivi de l'application du plan qualité}
+
+\section{Principes}
+
+L'application du présent PAQP et de ses différentes instances tels les PAQL est primordiale pour obtenir un produit final de qualité. Il est donc important de s'assurer tout au long du projet, que les règles spécifiées sont bien appliquées.
+
+\subsection{Objectifs du suivi}
+
+\begin{itemize}
+    \item Vérifier la conformité aux standards définis
+    \item Identifier les écarts et non-conformités
+    \item Proposer des améliorations continues
+    \item Assurer la traçabilité des actions qualité
+\end{itemize}
+
+\section{Interventions du RQ}
+
+Le responsable qualité devra tout au long du développement du nouveau système veiller au bon respect de la qualité. Il est chargé de valider les livrables. Il veillera également au bon déroulement des revues. Il contrôlera la bonne application des documents relatifs à la qualité.
+
+\subsection{Moments d'intervention}
+
+Les interventions du Responsable Qualité se situent à différents endroits :
+
+\begin{itemize}
+    \item \textbf{Conseil} : Lorsqu'une personne de l'équipe technique ou le chef de projet a besoin de conseils
+    \item \textbf{Validation} : Quand un composant est terminé et doit être validé
+    \item \textbf{Contrôle aléatoire} : De manière aléatoire pour vérifier la qualité de la production
+    \item \textbf{Revues de code} : Validation du code avant intégration
+    \item \textbf{Revues de documentation} : Vérification de la complétude et de la cohérence
+\end{itemize}
+
+\subsection{Activités du RQ}
+
+\begin{itemize}
+    \item Réalisation d'audits qualité
+    \item Validation des livrables
+    \item Animation des revues de code
+    \item Suivi des indicateurs qualité
+    \item Rédaction de rapports qualité
+\end{itemize}
+
+\section{Procédure à suivre en cas de non-respect}
+
+\subsection{Détection des non-conformités}
+
+Les non-conformités peuvent être détectées par :
+\begin{itemize}
+    \item Le responsable qualité lors d'un audit
+    \item Les membres de l'équipe lors des revues
+    \item Les tests automatisés
+    \item Les retours utilisateurs
+\end{itemize}
+
+\subsection{Traitement des non-conformités}
+
+\begin{enumerate}
+    \item \textbf{Identification} : Documenter la non-conformité
+    \item \textbf{Analyse} : Comprendre la cause racine
+    \item \textbf{Correction} : Mettre en place des actions correctives
+    \item \textbf{Vérification} : Vérifier l'efficacité des corrections
+    \item \textbf{Prévention} : Mettre en place des actions préventives
+\end{enumerate}
+
+\subsection{Sensibilisation}
+
+La qualité étant souvent perçue comme une perte de temps et comme quelque chose d'ennuyeux, il faudra sensibiliser la personne fautive aux avantages que peut lui apporter la qualité :
+
+\begin{itemize}
+    \item Réduction des bugs en production
+    \item Code plus maintenable
+    \item Gain de temps à long terme
+    \item Satisfaction client améliorée
+    \item Réputation professionnelle
+\end{itemize}
+
+\section{Indicateurs de qualité}
+
+\subsection{Métriques à suivre}
+
+\begin{itemize}
+    \item \textbf{Taux de couverture de tests} : Minimum 70\%
+    \item \textbf{Nombre de bugs critiques} : Objectif zéro
+    \item \textbf{Temps de résolution des bugs} : Moins de 48h pour les critiques
+    \item \textbf{Conformité aux standards} : 100\% du code conforme
+    \item \textbf{Documentation complète} : 100\% des fonctions documentées
+\end{itemize}
+
+\subsection{Reporting}
+
+\begin{itemize}
+    \item Rapport qualité hebdomadaire
+    \item Tableau de bord des indicateurs
+    \item Revue qualité mensuelle
+    \item Bilan qualité en fin de projet
+\end{itemize}
+
+% I) Conclusion
+\chapter{Conclusion}
+
+Ce PAQP simplifié met en avant les dispositions que la MOE doit suivre pour le projet FinCoach Voice. L'objectif recherché est que le niveau de qualité atteint soit élevé sans pour autant être trop contraignant pour la MOE.
+
+L'application rigoureuse de ce plan qualité permettra de :
+
+\begin{itemize}
+    \item Assurer la cohérence et la qualité du développement
+    \item Faciliter la maintenance et l'évolution de l'application
+    \item Réduire les risques de bugs et d'erreurs
+    \item Améliorer la satisfaction des utilisateurs
+    \item Faciliter la collaboration au sein de l'équipe
+\end{itemize}
+
+Ce document est un document vivant qui peut être adapté et amélioré selon les besoins du projet et les retours d'expérience de l'équipe.
+
+\vspace{1cm}
+
+\textbf{Date de dernière mise à jour :} \today\\
+\textbf{Version :} 1.0\\
+\textbf{État :} Première version
+
+\end{document}
+
+
